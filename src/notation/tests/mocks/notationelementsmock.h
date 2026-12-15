@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationElementsMock : public INotationElements
 {
 public:
+    NotationElementsMock();
+    ~NotationElementsMock() override;
+
     MOCK_METHOD(mu::engraving::Score*, msScore, (), (const, override));
 
     MOCK_METHOD(std::vector<EngravingItem*>, search, (const muse::String& searchText), (const, override));

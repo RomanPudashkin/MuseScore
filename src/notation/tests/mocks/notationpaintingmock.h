@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationPaintingMock : public INotationPainting
 {
 public:
+    NotationPaintingMock();
+    ~NotationPaintingMock() override;
+
     MOCK_METHOD(void, setViewMode, (const ViewMode& vm), (override));
     MOCK_METHOD(ViewMode, viewMode, (), (const, override));
     MOCK_METHOD(muse::async::Notification, viewModeChanged, (), (const, override));

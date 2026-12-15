@@ -32,6 +32,9 @@ namespace mu::notation {
 class NotationPartsMock : public INotationParts
 {
 public:
+    NotationPartsMock();
+    ~NotationPartsMock() override;
+
     MOCK_METHOD(muse::async::NotifyList<const Part*>, partList, (), (const, override));
     MOCK_METHOD(muse::async::NotifyList<const Staff*>, staffList, (const muse::ID& partId), (const, override));
 

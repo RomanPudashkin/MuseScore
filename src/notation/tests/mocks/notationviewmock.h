@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationViewMock : public INotationView
 {
 public:
+    NotationViewMock();
+    ~NotationViewMock() override;
+
     MOCK_METHOD(INotationPtr, notation, (), (const, override));
     MOCK_METHOD(muse::async::Notification, notationChanged, (), (const, override));
 

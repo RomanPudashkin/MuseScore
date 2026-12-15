@@ -30,6 +30,9 @@ namespace mu::project {
 class ProjectConfigurationMock : public project::IProjectConfiguration
 {
 public:
+    ProjectConfigurationMock();
+    ~ProjectConfigurationMock() override;
+
     MOCK_METHOD(muse::io::path_t, recentFilesJsonPath, (), (const, override));
     MOCK_METHOD(muse::ByteArray, compatRecentFilesData, (), (const, override));
 

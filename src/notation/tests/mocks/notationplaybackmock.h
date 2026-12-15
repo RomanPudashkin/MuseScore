@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationPlaybackMock : public INotationPlayback
 {
 public:
+    NotationPlaybackMock();
+    ~NotationPlaybackMock() override;
+
     MOCK_METHOD(void, init, (), (override));
     MOCK_METHOD(void, reload, (), (override));
 

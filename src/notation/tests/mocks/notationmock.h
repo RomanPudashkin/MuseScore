@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationMock : public INotation
 {
 public:
+    NotationMock();
+    ~NotationMock() override;
+
     MOCK_METHOD(const muse::modularity::ContextPtr&, iocContext, (), (const, override));
 
     MOCK_METHOD(project::INotationProject*, project, (), (const, override));

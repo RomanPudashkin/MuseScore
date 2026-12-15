@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationNoteInputMock : public INotationNoteInput
 {
 public:
+    NotationNoteInputMock();
+    ~NotationNoteInputMock() override;
+
     MOCK_METHOD(bool, isNoteInputMode, (), (const, override));
 
     MOCK_METHOD(const NoteInputState&, state, (), (const, override));

@@ -32,6 +32,8 @@ set(MODULE_TEST_SRC
 set(MODULE_TEST_LINK
     engraving
     converter
+    notation_mocks
+    project_mocks
 )
 
 set(MODULE_TEST_DATA_ROOT ${CMAKE_CURRENT_LIST_DIR})

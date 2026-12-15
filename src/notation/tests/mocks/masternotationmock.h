@@ -30,6 +30,9 @@ namespace mu::notation {
 class MasterNotationMock : public IMasterNotation
 {
 public:
+    MasterNotationMock();
+    ~MasterNotationMock();
+
     MOCK_METHOD(project::INotationProject*, project, (), (const, override));
 
     MOCK_METHOD(muse::Ret, setupNewScore, (engraving::MasterScore * score, const ScoreCreateOptions& options), (override));

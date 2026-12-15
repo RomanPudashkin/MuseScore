@@ -32,6 +32,9 @@ namespace mu::notation {
 class NotationViewStateMock : public INotationViewState
 {
 public:
+    NotationViewStateMock();
+    ~NotationViewStateMock() override;
+
     MOCK_METHOD(muse::Ret, read, (const engraving::MscReader&, const muse::io::path_t&), (override));
     MOCK_METHOD(muse::Ret, write, (engraving::MscWriter&, const muse::io::path_t&), (override));
 

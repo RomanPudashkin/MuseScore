@@ -29,6 +29,9 @@ namespace mu::notation {
 class ClipboardMock : public IClipboard
 {
 public:
+    ClipboardMock();
+    ~ClipboardMock() override;
+
     MOCK_METHOD(std::shared_ptr<engraving::IMimeData>, mimeData, (), (const, override));
     MOCK_METHOD(void, setMimeData, (const engraving::IMimeData&), (override));
 };

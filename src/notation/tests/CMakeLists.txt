@@ -24,8 +24,6 @@ set(MODULE_TEST_SRC
     ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.cpp
     ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.h
 
-    ${PROJECT_SOURCE_DIR}/src/notation/tests/mocks/selectinstrumentsscenariomock.h
-
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationinteraction_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationpainting_tests.cpp
@@ -39,24 +37,12 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/view/notationsceneinputcontroller_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/viewtransform_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/view/viewtypes_tests.cpp
-
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/clipboardmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationcommandscontrollermock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationconfigurationmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationinteractionmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationnoteinputmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationselectionmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationselectionrangemock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationscenemock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationviewconfigurationmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationviewmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationviewplaybackmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationviewstatemock.h
 )
 
 set(MODULE_TEST_LINK
     engraving
     notation
+    notation_mocks
 )
 
 set(MODULE_TEST_DATA_ROOT ${CMAKE_CURRENT_LIST_DIR})

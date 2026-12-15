@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationStyleMock : public INotationStyle
 {
 public:
+    NotationStyleMock();
+    ~NotationStyleMock() override;
+
     MOCK_METHOD(const PropertyValue&, styleValue, (const StyleId& styleId), (const, override));
     MOCK_METHOD(const PropertyValue&, defaultStyleValue, (const StyleId& styleId), (const, override));
     MOCK_METHOD(void, setStyleValue, (const StyleId& styleId, const PropertyValue& newValue), (override));

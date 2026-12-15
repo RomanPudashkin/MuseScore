@@ -30,6 +30,9 @@ namespace mu::notation {
 class ExcerptNotationMock : public IExcerptNotation
 {
 public:
+    ExcerptNotationMock();
+    ~ExcerptNotationMock() override;
+
     MOCK_METHOD(bool, isInited, (), (const, override));
     MOCK_METHOD(bool, isCustom, (), (const, override));
     MOCK_METHOD(bool, isEmpty, (), (const, override));

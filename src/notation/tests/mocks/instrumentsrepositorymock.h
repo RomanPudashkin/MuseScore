@@ -30,6 +30,9 @@ namespace mu::notation {
 class InstrumentsRepositoryMock : public IInstrumentsRepository
 {
 public:
+    InstrumentsRepositoryMock();
+    ~InstrumentsRepositoryMock() override;
+
     MOCK_METHOD(const InstrumentTemplateList&, instrumentTemplates, (), (const, override));
     MOCK_METHOD(const InstrumentTemplate&, instrumentTemplate, (const muse::String&), (const, override));
 

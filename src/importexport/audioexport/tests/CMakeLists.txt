@@ -34,6 +34,8 @@ set(MODULE_TEST_LINK
     playback
     notation
     engraving
+    notation_mocks
+    project_mocks
 )
 
 include(SetupGTest)

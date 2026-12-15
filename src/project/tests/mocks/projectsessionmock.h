@@ -30,6 +30,9 @@ namespace mu::project {
 class ProjectSessionMock : public IProjectSession
 {
 public:
+    ProjectSessionMock();
+    ~ProjectSessionMock() override;
+
     MOCK_METHOD(void, setProject, (const project::INotationProjectPtr& project), (override));
     MOCK_METHOD(project::INotationProjectPtr, project, (), (const, override));
     MOCK_METHOD(muse::async::Notification, projectChanged, (), (const, override));

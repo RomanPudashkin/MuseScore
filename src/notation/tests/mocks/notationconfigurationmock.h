@@ -30,6 +30,8 @@ namespace mu::notation {
 class NotationConfigurationMock : public INotationConfiguration
 {
 public:
+    NotationConfigurationMock();
+    ~NotationConfigurationMock() override;
 
     MOCK_METHOD(bool, enableJianpu, (), (const, override));
 

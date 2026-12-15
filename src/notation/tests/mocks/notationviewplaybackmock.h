@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationViewPlaybackMock : public INotationViewPlayback
 {
 public:
+    NotationViewPlaybackMock();
+    ~NotationViewPlaybackMock() override;
+
     MOCK_METHOD(bool, isPlaying, (), (const, override));
     MOCK_METHOD(muse::async::Channel<bool>, isPlayingChanged, (), (const, override));
 

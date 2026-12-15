@@ -32,6 +32,9 @@ namespace mu::notation {
 class NotationUndoStackMock : public INotationUndoStack
 {
 public:
+    NotationUndoStackMock();
+    ~NotationUndoStackMock() override;
+
     MOCK_METHOD(bool, canUndo, (), (const, override));
     MOCK_METHOD(void, undo, (mu::engraving::EditData*), (override));
 

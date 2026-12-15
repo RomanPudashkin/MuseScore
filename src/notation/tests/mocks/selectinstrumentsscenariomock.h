@@ -30,6 +30,9 @@ namespace mu::notation {
 class SelectInstrumentsScenarioMock : public ISelectInstrumentsScenario
 {
 public:
+    SelectInstrumentsScenarioMock();
+    ~SelectInstrumentsScenarioMock() override;
+
     MOCK_METHOD(muse::async::Promise<PartInstrumentListScoreOrder>, selectInstruments, (const ScoreOrder&), (const, override));
     MOCK_METHOD(muse::async::Promise<InstrumentTemplate>, selectInstrument, (const InstrumentKey&), (const, override));
 };

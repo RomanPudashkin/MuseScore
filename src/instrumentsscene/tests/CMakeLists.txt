@@ -21,13 +21,13 @@
 set(MODULE_TEST instrumentsscene_tests)
 
 set(MODULE_TEST_SRC
-    ${PROJECT_SOURCE_DIR}/src/notation/tests/mocks/instrumentsrepositorymock.h
     ${CMAKE_CURRENT_LIST_DIR}/selectinstrumentscenario_tests.cpp
 )
 
 set(MODULE_TEST_LINK
     engraving
     instrumentsscene
+    notation_mocks
 )
 
 include(SetupGTest)

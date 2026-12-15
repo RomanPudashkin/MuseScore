@@ -144,6 +144,10 @@ if (QT_ADD_CONCURRENT)
     target_link_libraries(project PRIVATE Qt::Concurrent)
 endif()
 
+if (MUSE_ENABLE_UNIT_TESTS)
+    add_subdirectory(tests/mocks)
+endif()
+
 if (MUE_BUILD_PROJECT_TESTS)
     add_subdirectory(tests)
 endif()

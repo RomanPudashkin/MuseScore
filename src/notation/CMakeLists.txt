@@ -203,6 +203,10 @@ target_link_libraries(notation PRIVATE
     engraving
 )
 
+if(MUSE_ENABLE_UNIT_TESTS)
+    add_subdirectory(tests/mocks)
+endif()
+
 if(MUE_BUILD_NOTATION_TESTS)
     add_subdirectory(tests)
 endif()

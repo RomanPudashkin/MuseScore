@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationAutomationMock : public INotationAutomation
 {
 public:
+    NotationAutomationMock();
+    ~NotationAutomationMock() override;
+
     MOCK_METHOD(bool, isAutomationModeEnabled, (), (const, override));
     MOCK_METHOD(void, setAutomationModeEnabled, (bool enabled), (override));
     MOCK_METHOD(muse::async::Notification, automationModeEnabledChanged, (), (const, override));

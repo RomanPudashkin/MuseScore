@@ -31,6 +31,9 @@ namespace mu::project {
 class NotationProjectMock : public INotationProject
 {
 public:
+    NotationProjectMock();
+    ~NotationProjectMock() override;
+
     MOCK_METHOD(muse::io::path_t, path, (), (const, override));
     MOCK_METHOD(void, setPath, (const muse::io::path_t& path), (override));
     MOCK_METHOD(muse::async::Notification, pathChanged, (), (const, override));

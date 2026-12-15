@@ -41,6 +41,8 @@ set(MODULE_TEST_LINK
     playback
     notation
     engraving
+    notation_mocks
+    project_mocks
 )
 
 set(MODULE_TEST_DATA_ROOT ${CMAKE_CURRENT_LIST_DIR})

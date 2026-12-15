@@ -25,8 +25,6 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/mocks/convertfiletoscoreservicemock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/exportprojectscenariomock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/mscmetareadermock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/notationprojectmock.h
-    ${CMAKE_CURRENT_LIST_DIR}/mocks/projectconfigurationmock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/recentfilescontrollermock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/notationreadermock.h
     ${CMAKE_CURRENT_LIST_DIR}/mocks/notationreadersregistermock.h
@@ -63,6 +61,8 @@ set(MODULE_TEST_LINK
     project
     engraving
     Qt::Qml
+    notation_mocks
+    project_mocks
 )
 
 include(SetupGTest)

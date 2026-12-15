@@ -29,6 +29,9 @@ namespace mu::notation {
 class NotationInteractionMock : public INotationInteraction
 {
 public:
+    NotationInteractionMock();
+    ~NotationInteractionMock() override;
+
     MOCK_METHOD(INotationNoteInputPtr, noteInput, (), (const, override));
 
     MOCK_METHOD(mu::engraving::ShadowNote*, shadowNote, (), (const, override));

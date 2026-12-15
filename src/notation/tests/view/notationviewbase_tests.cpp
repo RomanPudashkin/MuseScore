@@ -30,7 +30,6 @@
 
 #include "notation/view/notationviewbase.h"
 
-#include "notation/tests/mocks/notationcommandscontrollermock.h"
 #include "notation/tests/mocks/notationconfigurationmock.h"
 #include "notation/tests/mocks/notationelementsmock.h"
 #include "notation/tests/mocks/notationinteractionmock.h"

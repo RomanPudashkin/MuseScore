@@ -30,6 +30,9 @@ namespace mu::notation {
 class NotationSelectionRangeMock : public INotationSelectionRange
 {
 public:
+    NotationSelectionRangeMock();
+    ~NotationSelectionRangeMock() override;
+
     MOCK_METHOD(engraving::staff_idx_t, startStaffIndex, (), (const, override));
     MOCK_METHOD(engraving::Segment*, rangeStartSegment, (), (const, override));
     MOCK_METHOD(engraving::Fraction, startTick, (), (const, override));

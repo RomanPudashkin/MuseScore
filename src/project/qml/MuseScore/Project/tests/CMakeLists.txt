@@ -21,11 +21,9 @@
 set(MODULE_TEST project_qml_tests)
 
 set(MODULE_TEST_SRC
-    ${PROJECT_SOURCE_DIR}/src/project/tests/mocks/projectconfigurationmock.h
     ${PROJECT_SOURCE_DIR}/src/project/tests/mocks/convertfiletoscorescenariomock.h
     ${PROJECT_SOURCE_DIR}/src/project/tests/mocks/deletecloudscorescenariomock.h
     ${PROJECT_SOURCE_DIR}/src/project/tests/mocks/convertfiletoscoreservicemock.h
-    ${PROJECT_SOURCE_DIR}/src/project/tests/mocks/notationprojectmock.h
     ${PROJECT_SOURCE_DIR}/src/project/tests/mocks/recentfilescontrollermock.h
 
     ${CMAKE_CURRENT_LIST_DIR}/filelistmodel_tests.cpp
@@ -38,6 +36,7 @@ set(MODULE_TEST_SRC
 set(MODULE_TEST_LINK
     project_qml
     Qt::Qml
+    project_mocks
 )
 
 include(SetupGTest)
