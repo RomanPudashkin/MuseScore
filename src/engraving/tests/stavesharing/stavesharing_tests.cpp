@@ -1,0 +1,518 @@
+/*
+ * SPDX-License-Identifier: GPL-3.0-only
+ * MuseScore-Studio-CLA-applies
+ *
+ * MuseScore Studio
+ * Music Composition & Notation
+ *
+ * Copyright (C) 2026 MuseScore Limited and others
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
+#include <gtest/gtest.h>
+
+#include "stavesharingtests.h"
+
+using namespace mu::engraving;
+
+TEST_F(Engraving_StaveSharingTests, testCreateSharedPart)
+{
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_00.mscx");
+    ASSERT_TRUE(score);
+
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+
+    EXPECT_TRUE(checkSharedPartExist(sharedPart, originParts));
+
+    delete score;
+}
+
+TEST_F(Engraving_StaveSharingTests, testCreateSharedPartUndoRedo)
+{
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_00.mscx");
+    ASSERT_TRUE(score);
+
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+
+    score->undoRedo(true, nullptr);
+
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+
+    EXPECT_TRUE(checkSharedPartNotExist(sharedPart, originParts));
+
+    score->undoRedo(false, nullptr);
+
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+
+    EXPECT_TRUE(checkSharedPartExist(sharedPart, originParts));
+
+    delete score;
+}
+
+TEST_F(Engraving_StaveSharingTests, testDeleteSharedStaves)
+{
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_00.mscx");
+    ASSERT_TRUE(score);
+
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+
+    EXPECT_TRUE(checkSharedPartExist(sharedPart, originParts));
+
+    score->startCmd(muse::TranslatableString::untranslatable("Remove shared part"));
+    score->cmdRemovePart(sharedPart);
+    score->endCmd();
+
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    EXPECT_TRUE(checkSharedPartNotExist(sharedPart, originParts));
+
+    score->undoRedo(true, nullptr);
+
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    EXPECT_TRUE(checkSharedPartExist(sharedPart, originParts));
+
+    Part* partToRemove = originParts.front();
+    score->startCmd(muse::TranslatableString::untranslatable("Remove origin part"));
+    score->cmdRemovePart(partToRemove);
+    score->endCmd();
+
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    EXPECT_FALSE(partToRemove->sharedPart());
+    EXPECT_FALSE(muse::contains(sharedPart->originParts(), partToRemove));
+
+    partToRemove = originParts.front();
+    score->startCmd(muse::TranslatableString::untranslatable("Remove origin part"));
+    score->cmdRemovePart(partToRemove);
+    score->endCmd();
+
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    EXPECT_FALSE(sharedPart);
+    EXPECT_TRUE(originParts.empty());
+}
+
+TEST_F(Engraving_StaveSharingTests, testSaveReloadStaveSharing)
+{
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_00.mscx");
+    ASSERT_TRUE(score);
+
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+
+    EXPECT_TRUE(ScoreComp::saveCompareScore(score, "staveSharing", STAVE_SHARING_DIR + "staveSharing_00_ref.mscx"));
+
+    delete score;
+
+    score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_00_ref.mscx");
+    ASSERT_TRUE(score);
+
+    score->doLayout();
+
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+
+    EXPECT_TRUE(checkSharedPartExist(sharedPart, originParts));
+
+    delete score;
+}
+
+TEST_F(Engraving_StaveSharingTests, testChangeDurationAfterUndoingStaveSharing)
+{
+    // [GIVEN] A score of 1 measure with 2 staves and stave sharing disabled
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_01.mscx");
+    ASSERT_TRUE(score);
+
+    // [THEN] Check rest has no shared item yet
+    Measure* m1 = score->firstMeasure();
+    ChordRest* cr1 = m1->findChordRest(Fraction(0, 1), 0);
+    EXPECT_TRUE(cr1 && cr1->isRest());
+    ASSERT_FALSE(cr1->sharedItem());
+
+    // [WHEN] Stave sharing is enabled
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+
+    // [THEN] Rest should have a shared item now
+    ASSERT_TRUE(cr1->sharedItem());
+
+    // [WHEN] Stave sharing is disabled
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Disable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, false);
+    });
+
+    // [THEN] Rest should stll have a shared item, as the shared parts still exist
+    ASSERT_TRUE(cr1->sharedItem());
+
+    // [WHEN] Undo twice
+    // Undo "Disable stave sharing"
+    score->undoRedo(true, nullptr);
+    // Undo "Enable stave sharing" - creation of the stave sharing groups is now undone
+    score->undoRedo(true, nullptr);
+
+    // [THEN] The shared item should have been removed from the score and disconnected from the origin rest
+    ASSERT_FALSE(cr1->sharedItem());
+
+    // [THEN] Shared parts should have been removed
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    EXPECT_TRUE(checkSharedPartNotExist(sharedPart, originParts));
+
+    // [WHEN] The rest's duration is changed
+    score->startCmd(muse::TranslatableString::untranslatable("Change rest duration"));
+    score->changeCRlen(cr1, TDuration(DurationType::V_QUARTER));
+    score->endCmd();
+
+    // [THEN] We should not crash
+
+    delete score;
+}
+
+TEST_F(Engraving_StaveSharingTests, testChangeChordAfterUndoingStaveSharing)
+{
+    // [GIVEN] A score of 1 measure with 2 staves, each starting with a chord with a staccato, and stave sharing disabled
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_02.mscx");
+    ASSERT_TRUE(score);
+
+    Measure* m1 = score->firstMeasure();
+    std::vector<Chord*> chords;
+    for (track_idx_t track : { track_idx_t(0), track_idx_t(VOICES) }) {
+        ChordRest* cr = m1->findChordRest(Fraction(0, 1), track);
+        ASSERT_TRUE(cr && cr->isChord());
+        chords.push_back(toChord(cr));
+    }
+
+    for (Chord* chord : chords) {
+        ASSERT_EQ(chord->notes().size(), 1);
+        ASSERT_EQ(chord->articulations().size(), 1);
+    }
+
+    // [THEN] Check the chord's children have no shared items yet
+    for (Chord* chord : chords) {
+        ASSERT_FALSE(chord->notes().front()->sharedItem());
+        ASSERT_FALSE(chord->articulations().front()->sharedItem());
+    }
+
+    // [WHEN] Stave sharing is enabled
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+
+    // [THEN] Notes and articulations should have shared items now, but chords should not
+    for (Chord* chord : chords) {
+        ASSERT_FALSE(chord->sharedItem());
+        ASSERT_TRUE(chord->notes().front()->sharedItem());
+        ASSERT_TRUE(chord->articulations().front()->sharedItem());
+    }
+
+    // [WHEN] Stave sharing is disabled
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Disable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, false);
+    });
+
+    // [THEN] Notes and articulations should still have shared items, as the shared parts still exist
+    for (Chord* chord : chords) {
+        ASSERT_TRUE(chord->notes().front()->sharedItem());
+        ASSERT_TRUE(chord->articulations().front()->sharedItem());
+    }
+
+    // [WHEN] Undo twice
+    // Undo "Disable stave sharing"
+    score->undoRedo(true, nullptr);
+    // Undo "Enable stave sharing" - creation of the stave sharing groups is now undone
+    score->undoRedo(true, nullptr);
+
+    // [THEN] The shared chord's children should have been removed from the score and disconnected from the origin items
+    for (Chord* chord : chords) {
+        EXPECT_FALSE(chord->notes().front()->sharedItem());
+        EXPECT_FALSE(chord->articulations().front()->sharedItem());
+    }
+
+    // [THEN] Shared parts should have been removed
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    EXPECT_TRUE(checkSharedPartNotExist(sharedPart, originParts));
+
+    // [WHEN] The chord's duration is changed
+    score->startCmd(muse::TranslatableString::untranslatable("Change chord duration"));
+    score->changeCRlen(chords.front(), TDuration(DurationType::V_HALF));
+    score->endCmd();
+
+    // [THEN] We should not crash
+
+    delete score;
+}
+
+TEST_F(Engraving_StaveSharingTests, testFlipTieAfterUndoingStaveSharing)
+{
+    // [GIVEN] A score of 1 measure with 2 staves, the first containing a tie, and stave sharing disabled
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_03.mscx");
+    ASSERT_TRUE(score);
+
+    Measure* m1 = score->firstMeasure();
+    ChordRest* cr = m1->findChordRest(Fraction(0, 1), 0);
+    ASSERT_TRUE(cr && cr->isChord());
+    Tie* tie = toChord(cr)->notes().front()->tieFor();
+    ASSERT_TRUE(tie);
+
+    // [WHEN] Stave sharing is enabled
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+
+    // [WHEN] Stave sharing is disabled
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Disable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, false);
+    });
+
+    // [WHEN] Undo twice
+    // Undo "Disable stave sharing"
+    score->undoRedo(true, nullptr);
+    // Undo "Enable stave sharing" - creation of the stave sharing groups is now undone
+    score->undoRedo(true, nullptr);
+
+    // [THEN] Shared parts should have been removed
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    EXPECT_TRUE(checkSharedPartNotExist(sharedPart, originParts));
+
+    // [WHEN] The tie is selected and its direction flipped twice
+    ASSERT_FALSE(tie->segmentsEmpty());
+    for (int i = 0; i < 2; ++i) {
+        score->select(tie->frontSegment());
+        score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Flip tie direction"), [&](Transaction& tx) {
+            Flip::flip(tx, score);
+        });
+    }
+
+    // [THEN] We should not crash
+
+    delete score;
+}
+
+TEST_F(Engraving_StaveSharingTests, testLocalClefKeyTimeSigsCopiedToSharedStaves)
+{
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_04.mscx");
+    ASSERT_TRUE(score);
+
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+    score->doLayout();
+
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    ASSERT_TRUE(checkSharedPartExist(sharedPart, originParts));
+    ASSERT_EQ(sharedPart->nstaves(), 2);
+
+    const track_idx_t firstSharedTrack = sharedPart->staff(0)->idx() * VOICES;
+    const track_idx_t secondSharedTrack = sharedPart->staff(1)->idx() * VOICES;
+
+    Measure* m2 = score->crMeasure(1);
+    Measure* m3 = score->crMeasure(2);
+    Measure* m4 = score->crMeasure(3);
+    ASSERT_TRUE(m2 && m3 && m4);
+
+    Segment* clefSeg = m3->findSegmentR(SegmentType::Clef, m3->ticks());
+    ASSERT_TRUE(clefSeg);
+    EXPECT_TRUE(clefSeg->element(firstSharedTrack) && clefSeg->element(firstSharedTrack)->isClef());
+    EXPECT_FALSE(clefSeg->element(secondSharedTrack));
+
+    Segment* timeSigSeg = m4->findSegment(SegmentType::TimeSig, m4->tick());
+    ASSERT_TRUE(timeSigSeg);
+    EXPECT_TRUE(timeSigSeg->element(firstSharedTrack) && timeSigSeg->element(firstSharedTrack)->isTimeSig());
+    EXPECT_FALSE(timeSigSeg->element(secondSharedTrack));
+
+    Segment* keySigSeg = m2->findSegment(SegmentType::KeySig, m2->tick());
+    ASSERT_TRUE(keySigSeg);
+    EXPECT_TRUE(keySigSeg->element(secondSharedTrack) && keySigSeg->element(secondSharedTrack)->isKeySig());
+    EXPECT_FALSE(keySigSeg->element(firstSharedTrack));
+
+    delete score;
+}
+
+TEST_F(Engraving_StaveSharingTests, testSharedClefKeyTimeSigsKeptOnRelayout)
+{
+    // Relayout must reuse the shared copies of the origins' clefs, key and time signatures rather than recreating them
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + u"staveSharing_04.mscx");
+    ASSERT_TRUE(score);
+
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+    score->doLayout();
+
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    ASSERT_TRUE(checkSharedPartExist(sharedPart, originParts));
+
+    const std::vector<EngravingItem*> before = sharedUserClefKeyTimeSigs(score, sharedPart);
+    ASSERT_FALSE(before.empty());
+
+    score->doLayout();
+
+    EXPECT_EQ(sharedUserClefKeyTimeSigs(score, sharedPart), before);
+    for (const EngravingItem* item : before) {
+        EXPECT_FALSE(item->originItems().empty()) << item->typeName() << " at tick " << item->tick().ticks();
+    }
+
+    delete score;
+}
+
+TEST_F(Engraving_StaveSharingTests, testTimeShiftMovesSharedTupletsOnce)
+{
+    // [GIVEN] Two flutes, the second with an eighth triplet on beat 2, and stave sharing enabled
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_05.mscx");
+    ASSERT_TRUE(score);
+    Measure* m1 = score->firstMeasure();
+    score->transactionManager()->transaction(muse::TranslatableString("staveSharingTest", "Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+    score->doLayout();
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    ASSERT_TRUE(checkSharedPartExist(sharedPart, originParts));
+    ASSERT_EQ(originParts.size(), 2);
+    const track_idx_t flute1Track = originParts.front()->staff(0)->idx() * VOICES;
+
+    // [THEN] The second flute and the shared staff each have the triplet on beat 2
+    std::set<Tuplet*> tuplets;
+    for (Segment* s = m1->first(SegmentType::ChordRest); s; s = s->next(SegmentType::ChordRest)) {
+        for (EngravingItem* e : s->elist()) {
+            if (e && toChordRest(e)->tuplet()) {
+                tuplets.insert(toChordRest(e)->tuplet());
+            }
+        }
+    }
+    ASSERT_EQ(tuplets.size(), 2);
+    for (Tuplet* t : tuplets) {
+        ASSERT_EQ(t->tick(), Fraction(1, 4));
+    }
+
+    // [WHEN] A quarter is inserted on the first flute's beat 1
+    InputState& is = score->inputState();
+    is.setDuration(DurationType::V_QUARTER);
+    is.setNoteEntryMode(true);
+    is.setNoteEntryMethod(NoteEntryMethod::TIMEWISE);
+    is.setTrack(flute1Track);
+    is.setSegment(score->tick2segment(Fraction(0, 1), false, SegmentType::ChordRest));
+    score->select(toChord(is.cr())->upNote());
+    is.setTrack(flute1Track);
+    score->transactionManager()->transaction(muse::TranslatableString("staveSharingTest", "Insert note"), [&](Transaction& tx) {
+        NoteInput::addPitch(tx, score, NoteInputParams { 0 }, false, false);
+    });
+
+    // [THEN] Both triplets move to beat 3, once
+    EXPECT_TRUE(score->sanityCheck());
+    EXPECT_EQ(m1->ticks(), Fraction(5, 4));
+    for (Tuplet* t : tuplets) {
+        EXPECT_EQ(t->tick(), Fraction(2, 4));
+        EXPECT_EQ(t->elements().front()->tick(), Fraction(2, 4));
+    }
+
+    // [WHEN] Undo
+    score->undoRedo(true, nullptr);
+
+    // [THEN] Both triplets are back on beat 2
+    for (Tuplet* t : tuplets) {
+        EXPECT_EQ(t->tick(), Fraction(1, 4));
+    }
+
+    // [WHEN] Redo, then remove the inserted quarter
+    score->undoRedo(false, nullptr);
+    is.setNoteEntryMode(false);
+    score->select(toChord(m1->findChordRest(m1->tick(), flute1Track))->upNote());
+    score->transactionManager()->transaction(muse::TranslatableString("staveSharingTest", "Remove time"), [&](Transaction& tx) {
+        score->cmdTimeDelete(tx);
+    });
+
+    // [THEN] Both triplets move back to beat 2, once
+    EXPECT_TRUE(score->sanityCheck());
+    EXPECT_EQ(m1->ticks(), Fraction(4, 4));
+    for (Tuplet* t : tuplets) {
+        EXPECT_EQ(t->tick(), Fraction(1, 4));
+        EXPECT_EQ(t->elements().front()->tick(), Fraction(1, 4));
+    }
+    delete score;
+}
+
+TEST_F(Engraving_StaveSharingTests, testDefualtStaveSharingPatterns)
+{
+    // [GIVEN] A score of 5 measures with 2 flute staves
+    MasterScore* score = ScoreRW::readScore(STAVE_SHARING_DIR + "staveSharing_15.mscx");
+    ASSERT_TRUE(score);
+
+    // [WHEN] Stave sharing is enabled
+    score->transactionManager()->transaction(muse::TranslatableString::untranslatable("Enable stave sharing"), [&](Transaction& tx) {
+        EditStaveSharing::toggleStaveSharing(tx, score, true);
+    });
+    score->doLayout();
+    SharedPart* sharedPart = nullptr;
+    std::vector<Part*> originParts;
+    collectSharedAndOriginParts(score, &sharedPart, originParts);
+    ASSERT_TRUE(checkSharedPartExist(sharedPart, originParts));
+    ASSERT_EQ(originParts.size(), 2);
+
+    const track_idx_t firstOriginTrack = originParts.at(0)->staff(0)->idx() * VOICES;
+    const track_idx_t secondOriginTrack = originParts.at(1)->staff(0)->idx() * VOICES;
+    const track_idx_t sharedVoice1Track = sharedPart->staff(0)->idx() * VOICES;
+    const track_idx_t sharedVoice2Track = sharedVoice1Track + 1;
+
+    EXPECT_EQ(firstOriginTrack,  8);
+    EXPECT_EQ(secondOriginTrack, 12);
+    EXPECT_EQ(sharedVoice1Track, 0);
+    EXPECT_EQ(sharedVoice2Track, 1);
+
+    // [THEN] Each measure should have the expected default track mapping
+    const std::vector<SharedTrackMap> expectedTrackMaps = {
+        { { firstOriginTrack, sharedVoice1Track }, { secondOriginTrack, sharedVoice1Track } }, // m1: unison
+        { { firstOriginTrack, sharedVoice1Track }, { secondOriginTrack, sharedVoice2Track } }, // m2: different rhythms, 2
+        { { firstOriginTrack, sharedVoice1Track }, { secondOriginTrack, sharedVoice1Track } }, // m3: unison
+        { { firstOriginTrack, sharedVoice1Track }, { secondOriginTrack, sharedVoice2Track } }, // m4: 2nd staff has bar rest
+        { { firstOriginTrack, sharedVoice1Track }, { secondOriginTrack, sharedVoice2Track } }, // m5: 1st staff has bar rest
+    };
+
+    for (size_t i = 0; i < expectedTrackMaps.size(); ++i) {
+        Measure* m = score->crMeasure(static_cast<int>(i));
+        ASSERT_TRUE(m);
+        const SharedTrackMap& trackMap = sharedPart->staveSharingStateAtTick(m->tick()).sharedTrackMap();
+        EXPECT_EQ(trackMap, expectedTrackMaps.at(i)) << "Measure " << i + 1 << ": " << dump(trackMap);
+    }
+
+    // [THEN] The score should not be corrupt
+    EXPECT_TRUE(score->sanityCheck());
+    delete score;
+}

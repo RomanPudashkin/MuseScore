@@ -87,7 +87,14 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/staffmove_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/stafftype_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/stavecentering_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/stavesharing_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/stavesharing/stavesharingtests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/stavesharing/stavesharingtests.h
+    ${CMAKE_CURRENT_LIST_DIR}/stavesharing/stavesharing_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/stavesharing/stavesharing_trackmap_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/stavesharing/stavesharing_editing_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/stavesharing/stavesharing_parts_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/stavesharing/stavesharing_clefkeytime_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/stavesharing/stavesharing_change_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/styledproperties_rw_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/system_locks_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/system_dividers_tests.cpp
@@ -99,7 +106,13 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/tools_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/transpose_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/tab_transpose_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/tuplet_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/tuplet/tuplettests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/tuplet/tuplettests.h
+    ${CMAKE_CURRENT_LIST_DIR}/tuplet/tuplet_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/tuplet/tuplet_add_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/tuplet/tuplet_pending_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/tuplet/tuplet_pendingentry_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/tuplet/tuplet_notename_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/unrollrepeats_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/changevisibility_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/scoreutils_tests.cpp
@@ -131,7 +144,14 @@ endif()
 
 if(MUE_BUILD_ENGRAVING_PLAYBACK)
 set(MODULE_TEST_SRC ${MODULE_TEST_SRC}
-    ${CMAKE_CURRENT_LIST_DIR}/playback/playbackeventsrendering_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/playback/playbackeventsrendering/playbackeventsrenderingtests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/playback/playbackeventsrendering/playbackeventsrenderingtests.h
+    ${CMAKE_CURRENT_LIST_DIR}/playback/playbackeventsrendering/playbackeventsrendering_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/playback/playbackeventsrendering/playbackeventsrendering_glissando_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/playback/playbackeventsrendering/playbackeventsrendering_gracenotes_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/playback/playbackeventsrendering/playbackeventsrendering_arpeggio_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/playback/playbackeventsrendering/playbackeventsrendering_tremolo_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/playback/playbackeventsrendering/playbackeventsrendering_ties_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/playback/playbackmodel_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/playback/playbackcontext_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/playback/bendsrenderer_tests.cpp

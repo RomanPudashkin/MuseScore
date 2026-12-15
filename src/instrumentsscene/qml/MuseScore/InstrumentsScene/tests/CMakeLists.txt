@@ -29,7 +29,13 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/stafftreeitem_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/staffcontroltreeitem_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/systemobjectslayertreeitem_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/layoutpaneltreemodel_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/layoutpaneltreemodel/layoutpaneltreemodeltests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/layoutpaneltreemodel/layoutpaneltreemodeltests.h
+    ${CMAKE_CURRENT_LIST_DIR}/layoutpaneltreemodel/layoutpaneltreemodel_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/layoutpaneltreemodel/layoutpaneltreemodel_move_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/layoutpaneltreemodel/layoutpaneltreemodel_remove_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/layoutpaneltreemodel/layoutpaneltreemodel_contextmenu_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/layoutpaneltreemodel/layoutpaneltreemodel_selection_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/layoutpanelcontextmenumodel_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/instrumentsonscorelistmodel_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/instrumentlistmodel_tests.cpp
