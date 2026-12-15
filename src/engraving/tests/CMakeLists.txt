@@ -25,13 +25,6 @@ set(MODULE_TEST_SRC
 
     ${CMAKE_CURRENT_LIST_DIR}/msczfile_tests.cpp
 
-    ${CMAKE_CURRENT_LIST_DIR}/utils/scorerw.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/utils/scorerw.h
-    ${CMAKE_CURRENT_LIST_DIR}/utils/scorecomp.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/utils/scorecomp.h
-    ${CMAKE_CURRENT_LIST_DIR}/utils/testutils.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/utils/testutils.h
-
     ${CMAKE_CURRENT_LIST_DIR}/barline_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/beam_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/box_tests.cpp
@@ -147,6 +140,7 @@ endif()
 
 set(MODULE_TEST_LINK
     engraving
+    engraving_testutils
 )
 
 set(MODULE_TEST_DATA_ROOT ${CMAKE_CURRENT_LIST_DIR})

@@ -517,6 +517,10 @@ set_property(TARGET engraving APPEND PROPERTY AUTOMOC_MACRO_NAMES "BEGIN_QT_REGI
 
 #target_compile_options(engraving PUBLIC -Wconversion)
 
+if (MUSE_ENABLE_UNIT_TESTS)
+    add_subdirectory(tests/utils)
+endif()
+
 if (MUE_BUILD_ENGRAVING_TESTS)
     add_subdirectory(tests)
     add_subdirectory(api/tests)

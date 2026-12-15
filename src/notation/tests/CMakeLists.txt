@@ -21,9 +21,6 @@
 set(MODULE_TEST notation_tests)
 
 set(MODULE_TEST_SRC
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.cpp
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.h
-
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationinteraction_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationpainting_tests.cpp
@@ -41,6 +38,7 @@ set(MODULE_TEST_SRC
 
 set(MODULE_TEST_LINK
     engraving
+    engraving_testutils
     notation
     notation_mocks
 )

@@ -21,11 +21,6 @@
 set(MODULE_TEST braille_tests)
 
 set(MODULE_TEST_SRC
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.cpp
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.h
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorecomp.cpp
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorecomp.h
-
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/braille_tests.cpp
 )
@@ -33,6 +28,7 @@ set(MODULE_TEST_SRC
 set(MODULE_TEST_LINK
     braille
     engraving
+    engraving_testutils
     muse::accessibility
     )
 

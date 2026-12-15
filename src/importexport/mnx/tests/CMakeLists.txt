@@ -27,17 +27,13 @@ set(MODULE_TEST_DEF
 )
 
 set(MODULE_TEST_SRC
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.cpp
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.h
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorecomp.cpp
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorecomp.h
-
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/mnx_tests.cpp
 )
 
 set(MODULE_TEST_LINK
     engraving
+    engraving_testutils
     iex_mnx
     mnxdom
 )

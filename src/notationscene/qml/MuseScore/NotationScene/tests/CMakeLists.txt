@@ -21,9 +21,6 @@
 set(MODULE_TEST notationscene_qml_tests)
 
 set(MODULE_TEST_SRC
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.cpp
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.h
-
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationviewplayback_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/qtconvert_tests.cpp
@@ -35,6 +32,7 @@ set(MODULE_TEST_SRC
 set(MODULE_TEST_LINK
     Qt::Quick
     engraving
+    engraving_testutils
     notationscene_qml
     notation_mocks
     project_mocks

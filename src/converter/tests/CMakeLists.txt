@@ -21,9 +21,6 @@
 set(MODULE_TEST converter_tests)
 
 set(MODULE_TEST_SRC
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.cpp
-    ${PROJECT_SOURCE_DIR}/src/engraving/tests/utils/scorerw.h
-
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/scoreelementsscanner_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/convertercontroller_tests.cpp
@@ -31,6 +28,7 @@ set(MODULE_TEST_SRC
 
 set(MODULE_TEST_LINK
     engraving
+    engraving_testutils
     converter
     notation_mocks
     project_mocks
