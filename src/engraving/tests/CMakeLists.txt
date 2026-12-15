@@ -151,4 +151,16 @@ set(MODULE_TEST_LINK
 
 set(MODULE_TEST_DATA_ROOT ${CMAKE_CURRENT_LIST_DIR})
 
+set(MODULE_TEST_PCH
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/masterscore.h
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/measure.h
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/segment.h
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/factory.h
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/chord.h
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/note.h
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/part.h
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/staff.h
+    ${PROJECT_SOURCE_DIR}/src/engraving/editing/transaction/transaction.h
+)
+
 include(SetupGTest)

@@ -61,4 +61,9 @@ set(MODULE_TEST_LINK
 
 set(MODULE_TEST_DATA_ROOT ${CMAKE_CURRENT_LIST_DIR})
 
+set(MODULE_TEST_PCH
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/masterscore.h
+    ${PROJECT_SOURCE_DIR}/src/engraving/dom/measure.h
+)
+
 include(SetupGTest)
